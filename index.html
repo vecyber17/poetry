@@ -1,0 +1,380 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Aza’s Poetry &amp; Music Room&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: system-ui, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #0b0c10;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #c5c6c7;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>overflow-x: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Animated background canvas */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#bg-canvas {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100vw;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>z-index: -1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #1f2833;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 2rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 10px 30px rgba(0,0,0,0.6);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-width: 900px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>h1 {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #66fcf1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.hidden {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>input[type="password"],</p>
+<p class="p1"><span class="Apple-converted-space">    </span>input[type="text"],</p>
+<p class="p1"><span class="Apple-converted-space">    </span>textarea {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.6rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #45a29e;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #0b0c10;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #c5c6c7;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>button {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 0.6rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.6rem 1.2rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #66fcf1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #0b0c10;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>button:hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #45a29e;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.poem-card {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #0b0c10;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #45a29e;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.poem-card:hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #11151a;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>iframe {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 380px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 1.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.edit-area {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>min-height: 120px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.song-input {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.poem-actions {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: flex-end;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Poem Page */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#poem-page {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #1f2833;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 2rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 10px 30px rgba(0,0,0,0.6);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-width: 900px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>white-space: pre-wrap;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>#back-btn {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Animated Background --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;canvas id="bg-canvas"&gt;&lt;/canvas&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="card"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- PASSWORD SCREEN --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="lock-screen"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1&gt;Creator Login&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p style="text-align:center;"&gt;Enter password to add or edit poems.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;input type="password" id="password" placeholder="Password..." /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="unlock-btn"&gt;Unlock&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p id="error" class="hidden" style="color:#ff6b6b;"&gt;Wrong password.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- VIEWER SCREEN --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="viewer-screen" class="hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1&gt;Poems&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="viewer-poems"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- CREATOR SCREEN --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="creator-screen" class="hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1&gt;Your Poems&lt;/h1&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;textarea id="new-poem" placeholder="Write a new poem..."&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;input type="text" id="new-song" placeholder="Paste Spotify embed link (track or playlist)" class="song-input" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="add-poem-btn"&gt;Add Poem + Song&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="creator-poems"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- POEM PAGE --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="poem-page" class="hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="back-btn"&gt;← Back&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1 id="poem-title"&gt;Poem&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="poem-content"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;iframe id="poem-song" allow="autoplay; encrypted-media"&gt;&lt;/iframe&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const SECRET_PASSWORD = "mypassword123"; // CHANGE THIS</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const lockScreen = document.getElementById("lock-screen");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const viewerScreen = document.getElementById("viewer-screen");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const creatorScreen = document.getElementById("creator-screen");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const poemPage = document.getElementById("poem-page");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const passwordInput = document.getElementById("password");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const unlockBtn = document.getElementById("unlock-btn");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const errorMsg = document.getElementById("error");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const newPoemInput = document.getElementById("new-poem");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const newSongInput = document.getElementById("new-song");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const addPoemBtn = document.getElementById("add-poem-btn");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const creatorPoems = document.getElementById("creator-poems");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const viewerPoems = document.getElementById("viewer-poems");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const poemContent = document.getElementById("poem-content");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const poemSong = document.getElementById("poem-song");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const backBtn = document.getElementById("back-btn");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const STORAGE_KEY = "poetry_site_poems_with_songs";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Load poems */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function loadPoems() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const saved = localStorage.getItem(STORAGE_KEY);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return saved ? JSON.parse(saved) : [];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Save poems */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function savePoems(poems) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>localStorage.setItem(STORAGE_KEY, JSON.stringify(poems));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Viewer: list poems */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderViewerPoems() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const poems = loadPoems();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>viewerPoems.innerHTML = "";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>poems.forEach((poem, index) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const card = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>card.className = "poem-card";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>card.textContent = poem.text.slice(0, 80) + "...";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>card.onclick = () =&gt; openPoemPage(index);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>viewerPoems.appendChild(card);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Creator: list poems with editing */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderCreatorPoems() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const poems = loadPoems();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>creatorPoems.innerHTML = "";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>poems.forEach((poem, index) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const wrapper = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>wrapper.className = "poem-card";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const textarea = document.createElement("textarea");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>textarea.className = "edit-area";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>textarea.value = poem.text;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const songInput = document.createElement("input");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>songInput.className = "song-input";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>songInput.type = "text";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>songInput.value = poem.song;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const actions = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>actions.className = "poem-actions";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const saveBtn = document.createElement("button");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>saveBtn.textContent = "Save";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>saveBtn.onclick = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>poems[index].text = textarea.value;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>poems[index].song = songInput.value;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>savePoems(poems);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>renderViewerPoems();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const deleteBtn = document.createElement("button");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>deleteBtn.textContent = "Delete";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>deleteBtn.onclick = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>poems.splice(index, 1);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>savePoems(poems);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>renderCreatorPoems();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>renderViewerPoems();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>actions.appendChild(saveBtn);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>actions.appendChild(deleteBtn);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>wrapper.appendChild(textarea);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>wrapper.appendChild(songInput);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>wrapper.appendChild(actions);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>creatorPoems.appendChild(wrapper);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Add poem */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>addPoemBtn.onclick = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const text = newPoemInput.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const song = newSongInput.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!text || !song) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const poems = loadPoems();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>poems.push({ text, song });</p>
+<p class="p1"><span class="Apple-converted-space">      </span>savePoems(poems);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>newPoemInput.value = "";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>newSongInput.value = "";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderCreatorPoems();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderViewerPoems();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Open poem page */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function openPoemPage(index) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const poems = loadPoems();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>poemContent.textContent = poems[index].text;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>poemSong.src = poems[index].song;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>viewerScreen.classList.add("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>poemPage.classList.remove("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Back to viewer list */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>backBtn.onclick = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>poemPage.classList.add("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>viewerScreen.classList.remove("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Unlock logic */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>unlockBtn.onclick = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (passwordInput.value === SECRET_PASSWORD) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>lockScreen.classList.add("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>creatorScreen.classList.remove("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderCreatorPoems();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderViewerPoems();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>errorMsg.classList.remove("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Default viewer mode */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>window.onload = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderViewerPoems();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>viewerScreen.classList.remove("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>startAnimation();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Animated Background */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function startAnimation() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const canvas = document.getElementById("bg-canvas");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const ctx = canvas.getContext("2d");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>canvas.width = window.innerWidth;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>canvas.height = window.innerHeight;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const particles = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (let i = 0; i &lt; 120; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>particles.push({</p>
+<p class="p1"><span class="Apple-converted-space">          </span>x: Math.random() * canvas.width,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>y: Math.random() * canvas.height,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>r: Math.random() * 2 + 1,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>dx: (Math.random() - 0.5) * 0.5,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>dy: (Math.random() - 0.5) * 0.5</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function animate() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.clearRect(0, 0, canvas.width, canvas.height);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>particles.forEach(p =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ctx.fillStyle = "#66fcf1";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ctx.fill();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>p.x += p.dx;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>p.y += p.dy;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (p.x &lt; 0 || p.x &gt; canvas.width) p.dx *= -1;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (p.y &lt; 0 || p.y &gt; canvas.height) p.dy *= -1;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>requestAnimationFrame(animate);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>animate();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
